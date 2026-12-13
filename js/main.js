@@ -1,3 +1,4 @@
 import { getPhotos } from './modules/data.js';
+import { renderThumbnails } from './thumbnail.js';
 
-getPhotos();
+renderThumbnails(getPhotos());

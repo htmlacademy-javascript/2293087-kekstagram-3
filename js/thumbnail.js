@@ -1,32 +1,41 @@
 import { openBigPicture } from './modules/imageViewer.js';
 
-const pictures = document.querySelector('.pictures');
-const templateFragment = document.querySelector('#picture')
+const picturesContainer = document.querySelector('.pictures');
+const pictureTemplate = document.querySelector('#picture')
   .content
   .querySelector('.picture');
 
-const renderThumbnails = (newPictures) => {
-  const picturesFragment = document.createDocumentFragment();
+const createThumbnail = (photo) => {
+  const { url, description, likes, comments } = photo;
+  const thumbnail = pictureTemplate.cloneNode(true);
 
-  newPictures.forEach(({ url, description, likes, comments }) => {
-    const pictureElement = templateFragment.cloneNode(true);
-    const pictureImg = pictureElement.querySelector('.picture__img');
+  const image = thumbnail.querySelector('.picture__img');
+  image.src = url;
+  image.alt = description;
 
-    pictureImg.src = url;
-    pictureImg.alt = description;
-    pictureElement.querySelector('.picture__likes').textContent = likes;
-    pictureElement.querySelector('.picture__comments').textContent = comments.length;
+  thumbnail.querySelector('.picture__likes').textContent = likes;
+  thumbnail.querySelector('.picture__comments').textContent = comments.length;
 
-    pictureElement.addEventListener('click', (evt) => {
-      evt.preventDefault();
-      openBigPicture({ url, description, likes, comments });
-    });
+  const onThumbnailClick = (evt) => {
+    evt.preventDefault();
+    openBigPicture(photo);
+  };
 
-    picturesFragment.appendChild(pictureElement);
+  thumbnail.addEventListener('click', onThumbnailClick);
+
+  return thumbnail;
+};
+
+const renderThumbnails = (photos) => {
+  const fragment = document.createDocumentFragment();
+
+  photos.forEach((photo) => {
+    fragment.append(createThumbnail(photo));
   });
 
-  pictures.appendChild(picturesFragment);
+  picturesContainer.append(fragment);
 };
 
 export { renderThumbnails };
+
 

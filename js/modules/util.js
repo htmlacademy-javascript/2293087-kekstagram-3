@@ -16,4 +16,14 @@ const createIdGenerator = () => {
   };
 };
 
-export { getRandomNumber, getRandomElements, createIdGenerator };
+const isEscapeKey = (evt) => evt.key === 'Escape';
+
+const createElement = (tagName, className) => {
+  const element = document.createElement(tagName);
+  if (className) {
+    element.classList.add(className);
+  }
+  return element;
+};
+
+export { getRandomNumber, getRandomElements, createIdGenerator, isEscapeKey, createElement};

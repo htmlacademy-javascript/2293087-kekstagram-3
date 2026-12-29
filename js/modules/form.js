@@ -1,4 +1,6 @@
 import { isEscapeKey } from './util.js';
+import { resetScale } from './scale.js';
+import { resetEffects } from './effect.js';
 
 const MAX_HASHTAG_COUNT = 5;
 const VALID_SYMBOLS = /^#[a-zа-яё0-9]{1,19}$/i;
@@ -48,6 +50,8 @@ function closeUploadModal() {
 
   uploadForm.reset();
   pristine.reset();
+  resetScale();
+  resetEffects();
 }
 
 const onUploadInputChange = () => {
